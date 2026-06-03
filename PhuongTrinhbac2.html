@@ -1,0 +1,76 @@
+<html>
+<head>
+    <meta charset='utf-8'>
+    <title> Tiêu đề trang</title>
+    <script>
+        function FindSolution()
+        {
+            var a = eval(document.getElementById("input_a").value);
+            var b = eval(document.getElementById("input_b").value);
+            var c = eval(document.getElementById("input_c").value);
+            var kq = document.getElementById("result");
+
+            if (a == 0) {
+                if (b == 0 && c == 0) {
+                    kq.innerText = "Phương trình có vô số nghiệm";
+                } else if (b == 0 && c != 0) {
+                    kq.innerText = "Phương trình vô nghiệm";
+                } else {
+                    kq.innerText = "x = " + (-c / b);
+                }
+            } 
+            else {
+                var delta = b * b - 4 * a * c;
+                if (delta < 0) {
+                    kq.innerText = "Phương trình vô nghiệm";
+                } else if (delta == 0) {
+                    var x = -b / (2 * a);
+                    kq.innerText = "x1 = x2 = " + x;
+                } else {
+                    var x1 = (-b + Math.sqrt(delta)) / (2 * a);
+                    var x2 = (-b - Math.sqrt(delta)) / (2 * a);
+                    kq.innerText = "x1 = " + x1 + " ; x2 = " + x2;
+                }
+            }
+        }
+        function ClearInputs()
+        {
+            document.getElementById("input_a").value = "";
+            document.getElementById("input_b").value = "";
+            document.getElementById("input_c").value = "";
+            document.getElementById("result").innerHTML = "";
+        }
+    </script>
+</head>
+<body>
+<table border="1" id="myTable" style="width: 400px; font-family: Arial, sans-serif; margin: 20px auto; border-collapse: collapse;">
+        <tr>
+            <td colspan="2" style="text-align: center; background-color: #b8f9b7; font-size: 20px; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">The Quadratic Equation</td>
+        </tr>
+        <tr >
+            <td style="text-align: center;"> a:</td>
+            <td><input type="text" id="input_a" style="text-align: center; background-color: rgb(196, 189, 247); border: 0 solid #ccc; width: 300px;"></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"> b:</td>
+            <td><input type="text" id="input_b" style="text-align: center; background-color: rgb(231, 189, 247); border: 0 solid #ccc; width: 300px;"></td>
+        </tr>
+        <tr>
+            <td style="text-align: center;"> c:</td>
+            <td><input type="text" id="input_c" style="text-align: center; background-color: rgb(147, 188, 238); border: 0 solid #ccc; width: 300px;"></td>   
+        </tr>
+        <tr>
+            <td style="text-align: center;"> Result:</td>
+            <td id="result" style="text-align: center; background-color: #f9b7b7; border: 0 solid #ccc; width: 300px;"></td>   
+        </tr>
+        <tr>
+            <td colspan="2" style="text-align: center;">
+               <input type="button" value="Find Solution" onclick="FindSolution()">
+               <input type="button" value="Clear" onclick="ClearInputs()"> 
+              
+            </td>
+        </tr>
+    </table>
+       
+</body>
+</html>
